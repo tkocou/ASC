@@ -62,7 +62,8 @@ if ping -q -c 1 google.com >/dev/null 2>&1; then
     if command -v $PYTHON > /dev/null 2>&1; then
       echo "is installed"
     else
-      read -p $PYTHON" is not installed. Would you like to install "$PYTHON"? [Y/N] " choice
+      PROMPT="$PYTHON is not installed. Would you like to install $PYTHON? [Y/N] "
+      read -p $PROMPT choice
       if [ "$choice" = "Y" ] || [ "$choice" = "y" ]; then
         echo "Installing "$PYTHON"..."
         sudo apt update
@@ -78,7 +79,8 @@ if ping -q -c 1 google.com >/dev/null 2>&1; then
     if $PYTHON -m venv env > /dev/null 2>&1; then
       echo "is installed"
     else
-      read -p "venv module is not available. Would you like to install it? [Y/N] " choice
+      PROMPT="venv module is not available. Would you like to install it? [Y/N] "
+      read -p $PROMPT choice
       if [ "$choice" = "Y" ] || [ "$choice" = "y" ]; then
         echo "Installing venv module..."
         sudo apt update
@@ -124,9 +126,9 @@ else
   wget  https://files.pythonhosted.org/packages/57/f4/a69c20ee4f660081a7dedb1ac57f29be9378e04edfcb90c526b923d4bebc/beautifulsoup4-4.12.2-py3-none-any.whl 
 fi
 ## install other packages via pip
-python3.10 -m pip install pip --upgrade
-python3.10 -m pip install --upgrade -r ~/ASC/requirements.txt
-python3.10 -m pip install beautifulsoup4-4.12.2-py3-none-any.whl --upgrade 
+$PYTHON -m pip install pip --upgrade
+$PYTHON -m pip install --upgrade -r ~/ASC/requirements.txt
+$PYTHON -m pip install beautifulsoup4-4.12.2-py3-none-any.whl --upgrade 
 
 ## launcher needs update
 if [ -f ~/bin/ASC-DB ] ;then
