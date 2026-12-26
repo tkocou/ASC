@@ -11,6 +11,8 @@ ENV="-venv"
 PYVENV=${PYTHON}${ENV}
 BIT1=" is not installed. Would you like to install "
 BIT2="? [Y/N] "
+ENV_CHECK=" -m venv env"
+ENV_CHECK_CMD=$(PYTHON)$(ENV_CHECK)
 
 if ping -q -c 1 google.com >/dev/null 2>&1; then
     echo -e "\e[32mInternet Connection working fine\e[0m"
@@ -64,7 +66,6 @@ if ping -q -c 1 google.com >/dev/null 2>&1; then
     if command -v $GET_PYTHON > /dev/null 2>&1; then
       echo "is installed"
     else
-      #PROMPT="$PYTHON is not installed. Would you like to install $PYTHON? [Y/N] "
       ## bash is very picky about 'read', have to concantonate a prompt string.
       PROMPT=${PYTHON}${BIT1}${PYTHON}${BIT2}
       echo $PROMPT
@@ -81,11 +82,12 @@ if ping -q -c 1 google.com >/dev/null 2>&1; then
 
     # Install venv module
     echo -n "Checking for venv module..."
-    if $PYTHON -m venv env > /dev/null 2>&1; then
+    if command -v $ENV_CHECK_CMD 2>&1; then
       echo "is installed"
     else
       PROMPT="venv module is not available. Would you like to install it? [Y/N] "
-      read -p $PROMPT choice
+      echo $PROMPT
+      read choice
       if [ "$choice" = "Y" ] || [ "$choice" = "y" ]; then
         echo "Installing venv module..."
         sudo apt update
