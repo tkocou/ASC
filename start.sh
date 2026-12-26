@@ -137,9 +137,9 @@ else
   wget  https://files.pythonhosted.org/packages/57/f4/a69c20ee4f660081a7dedb1ac57f29be9378e04edfcb90c526b923d4bebc/beautifulsoup4-4.12.2-py3-none-any.whl 
 fi
 ## install other packages via pip
-$PYTHON -m pip install pip --upgrade
-$PYTHON -m pip install --upgrade -r ~/ASC/requirements.txt
-$PYTHON -m pip install beautifulsoup4-4.12.2-py3-none-any.whl --upgrade 
+python -m pip install pip --upgrade
+python -m pip install --upgrade -r ~/ASC/requirements.txt
+python -m pip install beautifulsoup4-4.12.2-py3-none-any.whl --upgrade 
 
 ## launcher needs update
 if [ -f ~/bin/ASC-DB ] ;then
