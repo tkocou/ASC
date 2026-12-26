@@ -5,6 +5,10 @@
 #echo "This script is derived from a script written by ParisNeo"
 #echo "It is used with the permission of ParisNeo (https://github.com/ParisNeo/lollms-webui)"
 
+GET_PYTHON="python --version"
+PYTHON=$(eval "$GET_PYTHON")
+PYVENV=$PYTHON"-venv"
+
 if ping -q -c 1 google.com >/dev/null 2>&1; then
     echo -e "\e[32mInternet Connection working fine\e[0m"
     # Install git
@@ -52,32 +56,32 @@ if ping -q -c 1 google.com >/dev/null 2>&1; then
         cd ./ASC
     fi
 
-     # Install Python 3.10 and pip
-    echo -n "Checking for python3.10..."
-    if command -v python3.10 > /dev/null 2>&1; then
+     # Install Python and pip
+    echo -n "Checking for "$PYTHON"..."
+    if command -v $PYTHON > /dev/null 2>&1; then
       echo "is installed"
     else
-      read -p "Python3.10 is not installed. Would you like to install Python3.10? [Y/N] " choice
+      read -p $PYTHON" is not installed. Would you like to install "$PYTHON"? [Y/N] " choice
       if [ "$choice" = "Y" ] || [ "$choice" = "y" ]; then
-        echo "Installing Python3.10..."
+        echo "Installing "$PYTHON"..."
         sudo apt update
-        sudo apt install -y python3.10 python3.10-venv
+        sudo apt install -y $PYTHON $PYVENV
       else
-        echo "Please install Python3.10 and try again."
+        echo "Please install "$PYTHON" and try again."
         exit 1
       fi
     fi
 
     # Install venv module
     echo -n "Checking for venv module..."
-    if python3.10 -m venv env > /dev/null 2>&1; then
+    if $PYTHON -m venv env > /dev/null 2>&1; then
       echo "is installed"
     else
       read -p "venv module is not available. Would you like to install it? [Y/N] " choice
       if [ "$choice" = "Y" ] || [ "$choice" = "y" ]; then
         echo "Installing venv module..."
         sudo apt update
-        sudo apt install -y python3.10-venv
+        sudo apt install -y $PYVENV
       else
         echo "Please install venv module and try again."
         exit 1
@@ -85,7 +89,7 @@ if ping -q -c 1 google.com >/dev/null 2>&1; then
     fi
 # Create a new virtual environment
     echo -n "Creating virtual environment..."
-    python3.10 -m venv asc_env
+    $PYTHON -m venv asc_env
     if [ $? -ne 0 ]; then
       echo "Failed to create virtual environment. Please check your Python installation and try again."
       exit 1
