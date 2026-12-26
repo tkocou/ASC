@@ -7,7 +7,8 @@
 
 GET_PYTHON="python --version"
 PYTHON=$(eval "$GET_PYTHON")
-PYVENV=$PYTHON"-venv"
+ENV="-venv"
+PYVENV=${PYTHON}${ENV}
 
 if ping -q -c 1 google.com >/dev/null 2>&1; then
     echo -e "\e[32mInternet Connection working fine\e[0m"
