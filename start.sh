@@ -66,7 +66,7 @@ if ping -q -c 1 google.com >/dev/null 2>&1; then
     fi
 
      # Install Python and pip
-    echo -n "Checking for "$PYTHON"..."
+    echo -n "Checking for "$PYTHON_CMD"..."
     if command -v $GET_PYTHON > /dev/null 2>&1; then
       echo "is installed"
     else
@@ -75,11 +75,11 @@ if ping -q -c 1 google.com >/dev/null 2>&1; then
       echo $PROMPT
       read choice
       if [ "$choice" = "Y" ] || [ "$choice" = "y" ]; then
-        echo "Installing "$PYTHON"..."
+        echo "Installing "$PYTHON_CMD"..."
         sudo apt update
         sudo apt install -y $PYTHON $PYVENV
       else
-        echo "Please install "$PYTHON" and try again."
+        echo "Please install "$PYTHON_CMD" and try again."
         exit 1
       fi
     fi
