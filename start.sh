@@ -101,8 +101,13 @@ if ping -q -c 1 google.com >/dev/null 2>&1; then
     fi
 # Create a new virtual environment
     echo -n "Creating virtual environment..."
-    $BUILD_ENV_CMD
-    if [ $? -ne 0 ]; then
+    echo
+    echo $BUILD_ENV_CMD
+    echo
+    RESULT=$(eval "$BUILD_ENV_CMD")
+    echo $RESULT
+    echo
+    if [ $RESULT -ne 0 ]; then
       echo "Failed to create virtual environment. Please check your Python installation and try again."
       exit 1
     else
