@@ -7,6 +7,7 @@
 
 GET_PYTHON="python --version"
 PYTHON=$(eval "$GET_PYTHON")
+echo $PYTHON
 ENV="-venv"
 PYVENV=${PYTHON}${ENV}
 
