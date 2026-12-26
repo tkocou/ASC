@@ -7,9 +7,10 @@
 
 GET_PYTHON="python --version"
 PYTHON=$(eval "$GET_PYTHON")
-echo $PYTHON
 ENV="-venv"
 PYVENV=${PYTHON}${ENV}
+BIT1=" is not installed. Would you like to install "
+BIT2="? [Y/N] "
 
 if ping -q -c 1 google.com >/dev/null 2>&1; then
     echo -e "\e[32mInternet Connection working fine\e[0m"
@@ -63,7 +64,9 @@ if ping -q -c 1 google.com >/dev/null 2>&1; then
     if command -v $PYTHON > /dev/null 2>&1; then
       echo "is installed"
     else
-      PROMPT="$PYTHON is not installed. Would you like to install $PYTHON? [Y/N] "
+      #PROMPT="$PYTHON is not installed. Would you like to install $PYTHON? [Y/N] "
+      ## bash is very picky about 'read', have to concantonate a prompt string.
+      PROMPT=${PYTHON}${BIT1}${PYTHON}${BIT2}
       read -p $PROMPT choice
       if [ "$choice" = "Y" ] || [ "$choice" = "y" ]; then
         echo "Installing "$PYTHON"..."
