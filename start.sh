@@ -15,8 +15,6 @@ BIT1=" is not installed. Would you like to install "
 BIT2="? [Y/N] "
 ENV_CHECK=" -m venv env"
 ENV_CHECK_CMD=$PYTHON$ENV_CHECK
-BUILD_ENV=" -m venv asc_env"
-BUILD_ENV_CMD=$PYTHON$BUILD_ENV
 
 if ping -q -c 1 google.com >/dev/null 2>&1; then
     echo -e "\e[32mInternet Connection working fine\e[0m"
