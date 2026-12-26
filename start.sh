@@ -67,7 +67,8 @@ if ping -q -c 1 google.com >/dev/null 2>&1; then
       #PROMPT="$PYTHON is not installed. Would you like to install $PYTHON? [Y/N] "
       ## bash is very picky about 'read', have to concantonate a prompt string.
       PROMPT=${PYTHON}${BIT1}${PYTHON}${BIT2}
-      read -p $PROMPT choice
+      echo $PROMPT
+      read choice
       if [ "$choice" = "Y" ] || [ "$choice" = "y" ]; then
         echo "Installing "$PYTHON"..."
         sudo apt update
