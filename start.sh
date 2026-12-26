@@ -6,8 +6,9 @@
 #echo "It is used with the permission of ParisNeo (https://github.com/ParisNeo/lollms-webui)"
 
 GET_PYTHON="python --version"
-PYTHON=$(eval "$GET_PYTHON")
-echo $PYTHON
+PYTHON_CMD=$(eval "$GET_PYTHON")
+## returned text has uppercase letters, force a change to lowercase
+PYTHON=$(echo "$PYTHON_CMD" | tr '[:upper:]' '[:lower:]')
 ENV="-venv"
 PYVENV=$PYTHON$ENV
 BIT1=" is not installed. Would you like to install "
