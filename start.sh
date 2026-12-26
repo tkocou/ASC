@@ -61,7 +61,7 @@ if ping -q -c 1 google.com >/dev/null 2>&1; then
 
      # Install Python and pip
     echo -n "Checking for "$PYTHON"..."
-    if command -v $ET_PYTHON > /dev/null 2>&1; then
+    if command -v $GET_PYTHON > /dev/null 2>&1; then
       echo "is installed"
     else
       #PROMPT="$PYTHON is not installed. Would you like to install $PYTHON? [Y/N] "
